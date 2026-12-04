@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Printer, Receipt, Share2, X } from 'lucide-react';
+import { buildVersementTicket } from '../../lib/print/receipt/ticket';
+import { usePrint } from '../printing/printStore';
 import { useApp } from '../../context/AppContext';
 import type { Versement } from '../../types';
 import { ReceiptView } from '../receipts/ReceiptView';
@@ -43,6 +45,7 @@ interface VersementReceiptModalProps {
  */
 export const VersementReceiptModal: React.FC<VersementReceiptModalProps> = ({ versement, onClose }) => {
   const { settings, sales } = useApp();
+  const { print, isPrinting } = usePrint();
   const [current, setCurrent] = useState(versement);
 
   /**
@@ -138,7 +141,8 @@ export const VersementReceiptModal: React.FC<VersementReceiptModalProps> = ({ ve
           </button>
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => print([buildVersementTicket(current, settings, historique)])}
+            disabled={isPrinting}
             className="w-full h-12 px-4 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-mc-line rounded-xl text-[13px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             <Printer className="w-4 h-4 text-slate-600" />

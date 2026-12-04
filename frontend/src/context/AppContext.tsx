@@ -91,6 +91,7 @@ import {
 import { findCustomerByNameAndPhone, findProductByName, isServerId } from '../offline/recovery';
 import { loadIdMap, clearSnapshot, loadSnapshot, saveIdMap, saveSnapshot } from '../offline/cache';
 import { CACHE_STORE, QUEUE_STORE, idbClear } from '../offline/idb';
+import { clearPrintQueue } from '../lib/print/printQueue';
 import { NO_CATEGORY_LABEL } from '../api/categories';
 import { hasSessionHint, markSessionEnded, markSessionStarted } from '../utils/session';
 import { setupAutoPush } from '../api/push';
@@ -2137,6 +2138,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     setCart([]);
     setEmployees([]);
     void clearSnapshot().catch(() => undefined);
+    void clearPrintQueue();
   };
 
   const logoutUser = async () => {

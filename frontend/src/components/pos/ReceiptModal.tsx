@@ -1,5 +1,6 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
+import { useAutoPrint } from '../printing/useAutoPrint';
 import { ReceiptPreview } from '../receipts/ReceiptPreview';
 
 /**
@@ -25,6 +26,8 @@ export const ReceiptModal: React.FC = () => {
   const sale = pinnedSale
     ? sales.find((s) => s.clientUuid === pinnedSale.clientUuid) ?? pinnedSale
     : null;
+
+  useAutoPrint(saleSuccessReceipt);
 
   if (!sale) return null;
 

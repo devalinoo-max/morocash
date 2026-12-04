@@ -335,6 +335,7 @@ model User {
   createdAt   DateTime  @default(now())
 
   sessions   Session[]
+  pontLoginCodes PontLoginCode[]
   orders     Order[]
   expenses   Expense[]
   movements  StockMovement[]
@@ -388,6 +389,21 @@ model Session {
   userAgent String?
   expiresAt DateTime
   createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+// Code à usage unique qui ouvre l'application Android « MoroCash Pont » déjà
+// connectée : demandé par un navigateur connecté, consommé par le pont dans
+// les 2 minutes. Seul son SHA-256 est stocké.
+model PontLoginCode {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash  String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
 
   @@index([userId])
 }

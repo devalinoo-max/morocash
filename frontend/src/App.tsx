@@ -34,6 +34,7 @@ import { ProductsTab } from './components/products/ProductsTab';
 import { CustomersTab } from './components/customers/CustomersTab';
 import { CashRegisterTab } from './components/cash/CashRegisterTab';
 import { NewSaleModal } from './components/pos/NewSaleModal';
+import { PrintHost } from './components/printing/PrintHost';
 import { ReceiptModal } from './components/pos/ReceiptModal';
 import { AuthScreen } from './components/auth/AuthScreen';
 import { WelcomeScreen } from './components/onboarding/WelcomeScreen';
@@ -489,6 +490,7 @@ const MainLayout: React.FC = () => {
       {/* Modales globales */}
       <NewSaleModal />
       <ReceiptModal />
+      <PrintHost />
       {/* Téléphone : bouton flottant « Installer l'application ». */}
       <InstallAppButton variant="floating" />
       <PwaUpdateToast />

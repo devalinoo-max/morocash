@@ -1,5 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ChevronRight, FileText, MessageCircle, Phone, X } from 'lucide-react';
+import { ArrowLeft, ChevronRight, FileText, MessageCircle, Phone, Printer, X } from 'lucide-react';
+import { buildSaleTicket } from '../../lib/print/receipt/ticket';
+import { usePrint } from '../printing/printStore';
 import { useApp } from '../../context/AppContext';
 import type { PaymentMethod, Sale, Versement } from '../../types';
 import { versementLabel, versementsOfSale } from '../../utils/versements';
@@ -129,6 +131,12 @@ export const OrderDetailPanel: React.FC<OrderDetailPanelProps> = ({ sale, onClos
   };
 
   const voirLeRecu = () => setSelectedSaleForReceipt(sale);
+
+  const { print, isPrinting } = usePrint();
+  const reimprimer = () =>
+    print([buildSaleTicket(sale, settings)], {
+      onDone: () => recordReceiptDelivery(sale.id, 'IMPRESSION', sale.reference),
+    });
 
   const envoyerRecu = () => {
     openWhatsApp(sale.customerPhone, buildReceiptMessage(sale, settings.shopName));
@@ -539,6 +547,15 @@ export const OrderDetailPanel: React.FC<OrderDetailPanelProps> = ({ sale, onClos
               </div>
             </>
           )}
+
+          <button
+            type="button"
+            onClick={reimprimer}
+            disabled={isPrinting}
+            className="w-full h-[42px] rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 cursor-pointer inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
+          >
+            <Printer className="w-4 h-4" /> Réimprimer
+          </button>
 
           {annulationPossible && (
             <button

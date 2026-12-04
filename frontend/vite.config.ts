@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
@@ -24,6 +25,8 @@ export default defineConfig(() => {
   return {
     define: {
       __APP_COMMIT__: JSON.stringify(gitShortSha()),
+      // Le pont Android n'est proposé que si son APK part avec le site.
+      __PONT_APK__: JSON.stringify(fs.existsSync(path.resolve(__dirname, 'public/morocash-pont.apk'))),
       __APP_BUILT_AT__: JSON.stringify(new Date().toISOString()),
     },
     plugins: [
@@ -77,7 +80,7 @@ export default defineConfig(() => {
           // retombe sur index.html : c'est une application à page unique, le
           // routage se fait ensuite côté navigateur.
           navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/api\//],
+          navigateFallbackDenylist: [/^\/api\//, /\.apk$/],
 
           // Réception des notifications push et ouverture de l'app au clic
           // (public/push-sw.js).

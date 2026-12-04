@@ -107,6 +107,16 @@ export function logout() {
   return api.post<{ loggedOut: true }>('/auth/logout');
 }
 
+/** Code à usage unique (2 minutes) qui ouvre le pont Android déjà connecté. */
+export function createPontCode() {
+  return api.post<{ code: string }>('/auth/pont/code').then((d) => d.code);
+}
+
+/** Dans le pont : échange le code contre une session. */
+export function redeemPontCode(code: string) {
+  return api.post<{ userId: string; businessId: string }>('/auth/pont/connexion', { code });
+}
+
 export function closeAccount() {
   return api.post<{ closed: true }>('/auth/close-account');
 }

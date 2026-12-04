@@ -50,6 +50,7 @@ const BOUTONS_RECU = [
   'btn-close-receipt-modal-header',
   'btn-receipt-whatsapp',
   'btn-receipt-print',
+  'btn-receipt-formats',
   'btn-receipt-download',
   'btn-receipt-copy',
 ];
@@ -219,10 +220,10 @@ describe.skipIf(!chrome)('Reçu à l écran — dans un vrai navigateur', () => 
       }, 90_000);
     }
 
-    it(`${ecran.nom} — « Imprimer » ouvre le choix du format, bouton d'impression visible`, async () => {
+    it(`${ecran.nom} — « A4 / A5 » ouvre le choix du format, bouton d'impression visible`, async () => {
       const page = await ouvrir('ecran=recu&articles=12', ecran);
       try {
-        await page.click('#btn-receipt-print');
+        await page.click('#btn-receipt-formats');
         await page.waitForSelector('#print-receipt-title');
         const cible = await page.evaluate(() => {
           const dialog = document.getElementById('print-receipt-title')!.closest('[role="dialog"]')!;

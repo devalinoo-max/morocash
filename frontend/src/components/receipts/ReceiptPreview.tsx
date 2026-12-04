@@ -7,6 +7,7 @@ import {
   Printer,
   CheckCircle2,
   Copy,
+  FileText,
   User,
   ShieldCheck,
   Receipt,
@@ -14,6 +15,9 @@ import {
 } from 'lucide-react';
 import type { Sale } from '../../types';
 import { ReceiptView } from './ReceiptView';
+import { buildSaleTicket } from '../../lib/print/receipt/ticket';
+import { readPrefs } from '../../lib/print/devicePrefs';
+import { usePrint } from '../printing/printStore';
 import { PrintReceiptModal } from './PrintReceiptModal';
 import { WhatsAppRecipientModal, type ReceiptRecipient } from './WhatsAppRecipientModal';
 import { formatDate } from '../../utils/formatters';
@@ -67,6 +71,9 @@ export const ReceiptPreview: React.FC<ReceiptPreviewProps> = ({ sale, onClose, i
   const [isDownloading, setIsDownloading] = useState(false);
   const [isRecipientOpen, setIsRecipientOpen] = useState(false);
   const [isPrintOpen, setIsPrintOpen] = useState(false);
+  const { print, isPrinting } = usePrint();
+  // Le tiroir s'ouvre une fois par vente : pas à la deuxième impression.
+  const alreadyPrinted = useRef<string | null>(null);
   const [banner, setBanner] = useState<string | null>(null);
   const bannerTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -111,6 +118,15 @@ export const ReceiptPreview: React.FC<ReceiptPreviewProps> = ({ sale, onClose, i
     });
     flash(recipient.confirmation);
   };
+
+  const handlePrint = () =>
+    print([buildSaleTicket(sale, settings, { isMerchantCopy, customerDebt })], {
+      isNewSale: isSuccessMode && !readPrefs().autoPrint && alreadyPrinted.current !== sale.clientUuid,
+      onDone: () => {
+        alreadyPrinted.current = sale.clientUuid ?? null;
+        recordReceiptDelivery(sale.id, 'IMPRESSION', sale.reference);
+      },
+    });
 
   const handleCopy = async () => {
     try {
@@ -250,6 +266,17 @@ export const ReceiptPreview: React.FC<ReceiptPreviewProps> = ({ sale, onClose, i
         </div>
 
         <button
+          id="btn-receipt-print"
+          type="button"
+          onClick={handlePrint}
+          disabled={isPrinting}
+          className="w-full h-[52px] px-4 bg-mc-primary hover:bg-mc-primary-dark text-white font-bold rounded-xl text-[14.5px] flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+        >
+          {isPrinting ? <Loader2 className="w-[18px] h-[18px] animate-spin" /> : <Printer className="w-[18px] h-[18px]" />}
+          <span>{isSuccessMode ? 'Imprimer le reçu' : 'Réimprimer'}</span>
+        </button>
+
+        <button
           id="btn-receipt-whatsapp"
           type="button"
           onClick={() => setIsRecipientOpen(true)}
@@ -259,17 +286,17 @@ export const ReceiptPreview: React.FC<ReceiptPreviewProps> = ({ sale, onClose, i
           <span>Envoyer sur WhatsApp</span>
         </button>
 
-        {/* Sur 320 px, espacements et texte resserrés : « Imprimer » ne se coupe plus. */}
+        {/* Sur 320 px, espacements et texte resserrés : aucun libellé ne se coupe. */}
         <div className="grid grid-cols-3 gap-1.5 min-[360px]:gap-2">
           <button
-            id="btn-receipt-print"
+            id="btn-receipt-formats"
             type="button"
             onClick={() => setIsPrintOpen(true)}
             className={secondaryBtn}
-            title="Imprimer le reçu"
+            title="Imprimer en A4, A5 ou autre format"
           >
-            <Printer className="w-4 h-4 text-slate-600" />
-            <span className="truncate">Imprimer</span>
+            <FileText className="w-4 h-4 text-slate-600" />
+            <span className="truncate">A4 / A5</span>
           </button>
 
           <button

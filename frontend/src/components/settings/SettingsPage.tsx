@@ -26,6 +26,7 @@ import { motion } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import { CommerciauxSettings } from './CommerciauxSettings';
 import { SettingsDesktopNav } from './SettingsDesktopNav';
+import { PrintersSection } from '../printing/PrintersSection';
 import { CategoriesManager } from './CategoriesManager';
 import { ShopLogoUploader } from './ShopLogoUploader';
 import { PushNotificationsSetting } from './PushNotificationsSetting';
@@ -104,6 +105,7 @@ export const SettingsPage: React.FC = () => {
     { id: 'boutique', label: 'Ma boutique', desc: 'Nom, logo, téléphone, adresse', icon: Store, allowedRoles: ['OWNER'] },
     { id: 'recus', label: 'Mes reçus', desc: 'Ce qui s’affiche sur tes reçus', icon: Receipt, allowedRoles: ['OWNER'] },
     { id: 'etiquettes', label: 'Mes étiquettes', desc: 'Format et couleur', icon: Tag, allowedRoles: ['OWNER'] },
+    { id: 'imprimantes', label: 'Imprimantes', desc: 'Imprimante de cet appareil', icon: Printer, allowedRoles: ['OWNER', 'SELLER', 'ACCOUNTANT'] },
     { id: 'vente', label: 'Ventes et caisse', desc: 'Remises, stock, caisse, commerciaux', icon: ShoppingBag, allowedRoles: ['OWNER'] },
     { id: 'affichage', label: 'Mon affichage', desc: 'Ce que tu vois à l’accueil', icon: Monitor, allowedRoles: ['OWNER'] },
     { id: 'categories', label: 'Mes catégories', desc: 'Produits et dépenses', icon: FolderTree, allowedRoles: ['OWNER', 'ACCOUNTANT'] },
@@ -115,7 +117,7 @@ export const SettingsPage: React.FC = () => {
   }, [settings.role]);
 
   const [activeSection, setActiveSection] = useState<string>(
-    visibleSections[0]?.id || 'compte'
+    visibleSections.find((s) => s.id !== 'imprimantes')?.id || 'compte'
   );
 
   // Transient saved notifications per field ID (2-second timer)
@@ -1024,6 +1026,15 @@ export const SettingsPage: React.FC = () => {
           {/* ========================================================================= */}
           {/* SECTION 4: MA FAÇON DE VENDRE (OWNER ONLY) */}
           {/* ========================================================================= */}
+          {activeSection === 'imprimantes' && (
+            <section
+              id="section-imprimantes"
+              className="bg-white rounded-mc border border-mc-line p-4 md:p-8 shadow-mc-card"
+            >
+              <PrintersSection />
+            </section>
+          )}
+
           {isOwner && activeSection === 'vente' && (
             <section
               id="section-vente"

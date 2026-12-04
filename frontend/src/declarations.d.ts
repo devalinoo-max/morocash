@@ -29,4 +29,5 @@ declare module '*.wasm?url' {
 
 // Injectés au build par vite.config.ts (version affichée dans Réglages).
 declare const __APP_COMMIT__: string;
+declare const __PONT_APK__: boolean;
 declare const __APP_BUILT_AT__: string;

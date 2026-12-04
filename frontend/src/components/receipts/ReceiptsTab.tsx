@@ -27,6 +27,9 @@ import {
 import { Sale, ReceiptDelivery, ReceiptDeliveryChannel } from '../../types';
 import { formatMoney, formatDate, formatShortDate } from '../../utils/formatters';
 import { ReceiptPreview } from './ReceiptPreview';
+import { buildSaleTicket } from '../../lib/print/receipt/ticket';
+import { PendingReceipts } from '../printing/PendingReceipts';
+import { usePrint } from '../printing/printStore';
 import { PrintReceiptModal } from './PrintReceiptModal';
 import { WhatsAppRecipientModal, type ReceiptRecipient } from './WhatsAppRecipientModal';
 import { downloadReceiptsPdf, receiptErrorMessage } from '../../utils/receiptHelpers';
@@ -77,6 +80,7 @@ export const ReceiptsTab: React.FC = () => {
   // Actions rapides d'une ligne ou d'une sélection : mêmes fenêtres que le
   // reçu après une vente (WhatsApp demande à qui, impression en 5 formats).
   const [whatsAppSale, setWhatsAppSale] = useState<Sale | null>(null);
+  const { print } = usePrint();
   const [printingSales, setPrintingSales] = useState<Sale[] | null>(null);
 
   // 1. Filter sales based on Role & Permissions
@@ -331,7 +335,10 @@ export const ReceiptsTab: React.FC = () => {
 
   const handleWhatsAppSingle = (sale: Sale) => setWhatsAppSale(sale);
 
-  const handlePrintSingle = (sale: Sale) => setPrintingSales([sale]);
+  const handlePrintSingle = (sale: Sale) =>
+    print([buildSaleTicket(sale, settings)], {
+      onDone: () => recordReceiptDelivery(sale.id, 'IMPRESSION', sale.reference),
+    });
 
   const handleDownloadSingle = async (sale: Sale) => {
     setIsProcessingPdf(true);
@@ -444,6 +451,7 @@ export const ReceiptsTab: React.FC = () => {
 
   return (
     <div className="font-jakarta text-mc-ink space-y-4 md:space-y-6 pb-20">
+      <PendingReceipts />
       <MotionConfig reducedMotion="user">
       {/* 1. EN-TÊTE — sur téléphone le titre est déjà dans la barre haute */}
       <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
@@ -1114,8 +1122,8 @@ const ReceiptActions: React.FC<{
       </button>
       <button
         onClick={onPrint}
-        title="Imprimer le reçu (PDF)"
-        aria-label="Imprimer le reçu"
+        title="Réimprimer"
+        aria-label="Réimprimer"
         className={`${base} text-slate-600 hover:bg-slate-100`}
       >
         <Printer className={icon} />

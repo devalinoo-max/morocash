@@ -13,6 +13,7 @@ const SECTION_META: Record<string, { label: string; group: string }> = {
   categories: { label: 'Catégories', group: 'Ma boutique' },
   recus: { label: 'Reçus', group: 'Documents' },
   etiquettes: { label: 'Étiquettes', group: 'Documents' },
+  imprimantes: { label: 'Imprimantes', group: 'Documents' },
   affichage: { label: 'Écran d’accueil', group: 'Pour moi' },
   compte: { label: 'Mon compte', group: 'Pour moi' },
 };
@@ -35,6 +36,9 @@ const INDEX: { section: string; titre: string; focus: string; mots?: string }[] 
   { section: 'recus', titre: 'Numérotation des commandes', focus: 'Numérotation', mots: 'numero' },
   { section: 'etiquettes', titre: 'Format des étiquettes', focus: 'Format d’impression', mots: 'code barre prix planche' },
   { section: 'etiquettes', titre: 'Couleur des étiquettes', focus: 'Couleur de l', mots: 'etiquette' },
+  { section: 'imprimantes', titre: 'Choisir mon imprimante', focus: '', mots: 'bluetooth usb ticket recu imprimer test' },
+  { section: 'imprimantes', titre: 'Largeur du papier', focus: 'Largeur du papier', mots: '58 80 mm rouleau' },
+  { section: 'imprimantes', titre: 'Impression automatique', focus: 'Imprimer automatiquement', mots: 'copies tiroir caisse' },
   { section: 'vente', titre: 'Remise maximale des vendeurs', focus: 'Remise maximale', mots: 'reduction rabais pourcentage' },
   { section: 'vente', titre: 'Vendre quand le stock est à zéro', focus: 'stock est à zéro', mots: 'stock negatif rupture' },
   { section: 'vente', titre: 'Écart de comptage', focus: 'unités manquantes', mots: 'inventaire comptage ecart' },
