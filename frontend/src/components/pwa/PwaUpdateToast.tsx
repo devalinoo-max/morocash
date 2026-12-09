@@ -43,6 +43,20 @@ export const PwaUpdateToast: React.FC = () => {
 
   const [showOfflineReady, setShowOfflineReady] = useState(false);
 
+  // Visiteur pas encore connecté : il ne serait jamais mis à jour (la règle
+  // ci-dessous exige une session) et garderait l'ancienne version des jours.
+  // Tant qu'il n'a rien touché, recharger ne lui fait rien perdre.
+  const [visitorTouched, setVisitorTouched] = useState(false);
+  useEffect(() => {
+    const mark = () => setVisitorTouched(true);
+    window.addEventListener('pointerdown', mark, { once: true });
+    window.addEventListener('keydown', mark, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', mark);
+      window.removeEventListener('keydown', mark);
+    };
+  }, []);
+
   useEffect(() => {
     if (!offlineReady) return;
     setShowOfflineReady(true);
@@ -57,13 +71,14 @@ export const PwaUpdateToast: React.FC = () => {
     if (!needRefresh) return;
 
     const trySafeUpdate = () => {
-      const safeToUpdate =
+      const safeForShop =
         authStatus === 'authenticated' &&
         cart.length === 0 &&
         !isNewSaleOpen &&
         !selectedSaleForReceipt &&
-        !saleSuccessReceipt &&
-        !isRequestInFlight();
+        !saleSuccessReceipt;
+      const safeForVisitor = authStatus === 'anonymous' && !visitorTouched;
+      const safeToUpdate = (safeForShop || safeForVisitor) && !isRequestInFlight();
       if (safeToUpdate) {
         updateServiceWorker(true);
       }
@@ -75,7 +90,7 @@ export const PwaUpdateToast: React.FC = () => {
     // dépendre uniquement des changements de panier/modale.
     const interval = setInterval(trySafeUpdate, 2000);
     return () => clearInterval(interval);
-  }, [needRefresh, authStatus, cart.length, isNewSaleOpen, selectedSaleForReceipt, saleSuccessReceipt, updateServiceWorker]);
+  }, [needRefresh, authStatus, visitorTouched, cart.length, isNewSaleOpen, selectedSaleForReceipt, saleSuccessReceipt, updateServiceWorker]);
 
   if (showOfflineReady) {
     return (
