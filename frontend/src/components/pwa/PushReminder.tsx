@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Bell, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { enablePush, isPushSupported, needsIosInstall } from '../../api/push';
+import { useInstallPrompt } from '../../hooks/useInstallPrompt';
 
 /**
  * Invitation à activer les notifications, réaffichée tous les 3 jours tant
@@ -61,6 +62,9 @@ const MESSAGES: Record<Reason, { titre: string; texte: string }> = {
 
 export const PushReminder: React.FC = () => {
   const { authStatus, cart, isNewSaleOpen, selectedSaleForReceipt, saleSuccessReceipt } = useApp();
+  // Sur téléphone, le bouton « Installer l'application » est juste en dessous :
+  // l'encart se place au-dessus de lui au lieu de le recouvrir.
+  const { canOfferInstall } = useInstallPrompt();
   const [reason, setReason] = useState<Reason | null>(null);
   const [isBusy, setIsBusy] = useState(false);
 
@@ -96,7 +100,7 @@ export const PushReminder: React.FC = () => {
   const { titre, texte } = MESSAGES[reason];
 
   return (
-    <div className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[92vw] max-w-sm animate-in fade-in slide-in-from-bottom-4 duration-200">
+    <div className={`fixed ${canOfferInstall ? 'bottom-[8.5rem]' : 'bottom-24'} md:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[92vw] max-w-sm animate-in fade-in slide-in-from-bottom-4 duration-200`}>
       <div className="relative flex gap-3 p-4 rounded-2xl bg-white shadow-xl border border-mc-line">
         <div className="w-9 h-9 rounded-xl bg-mc-primary-tint text-mc-primary flex items-center justify-center shrink-0">
           <Bell className="w-5 h-5" />
