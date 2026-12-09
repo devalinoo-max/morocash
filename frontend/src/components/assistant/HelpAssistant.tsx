@@ -122,8 +122,8 @@ export const HelpAssistant: React.FC<HelpAssistantProps> = ({ aboveInstallBanner
   // Sur téléphone, le bouton « Installer l'application » occupe le même coin :
   // la bulle se place au-dessus de lui tant qu'il est affiché.
   const tour = useTour();
-  const { canPromptInstall, isIosManualInstall, isInstalled } = useInstallPrompt();
-  const installButtonShown = !isInstalled && (canPromptInstall || isIosManualInstall);
+  // Même condition que le bouton flottant « Installer l'application ».
+  const { canOfferInstall: installButtonShown } = useInstallPrompt();
 
   // Trois états : Déployé (pilule, par défaut sur ordinateur), Réduit (bulle
   // ronde, par défaut sur téléphone) et Masqué (onglet sur le bord droit).

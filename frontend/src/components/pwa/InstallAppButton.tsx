@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Download } from 'lucide-react';
 import { useInstallPrompt } from '../../hooks/useInstallPrompt';
 import { IosInstallGuide } from './IosInstallGuide';
+import { AndroidInstallGuide } from './AndroidInstallGuide';
 
 interface InstallAppButtonProps {
   variant?: 'floating' | 'inline';
@@ -10,16 +11,17 @@ interface InstallAppButtonProps {
 
 /**
  * Bouton "Installer l'application" (PWA) : déclenche le prompt natif sur
- * Chrome/Edge (desktop & Android). Sur iOS Safari, aucune API d'installation
- * n'existe — on affiche à la place les instructions manuelles (Partager >
- * Sur l'écran d'accueil). Ne s'affiche jamais si l'app tourne déjà en mode
- * installé (standalone).
+ * Chrome/Edge (desktop & Android). Sur iPhone, aucune API d'installation
+ * n'existe — on affiche les gestes (Partager > Sur l'écran d'accueil). Sur un
+ * Android sans fenêtre native, ce sont les gestes du menu du navigateur. Ne
+ * s'affiche jamais si l'app tourne déjà en mode installé (standalone).
  */
 export const InstallAppButton: React.FC<InstallAppButtonProps> = ({ variant = 'inline', className = '' }) => {
-  const { canPromptInstall, isIosManualInstall, isInstalled, promptInstall } = useInstallPrompt();
-  const [showIosHelp, setShowIosHelp] = useState(false);
+  const { canPromptInstall, canOfferInstall, isIosManualInstall, isInAppBrowser, promptInstall } =
+    useInstallPrompt();
+  const [guide, setGuide] = useState<'ios' | 'android' | null>(null);
 
-  if (isInstalled || (!canPromptInstall && !isIosManualInstall)) return null;
+  if (!canOfferInstall) return null;
 
   const baseClasses =
     variant === 'floating'
@@ -29,9 +31,12 @@ export const InstallAppButton: React.FC<InstallAppButtonProps> = ({ variant = 'i
 
   const handleClick = () => {
     if (canPromptInstall) {
-      promptInstall();
+      void promptInstall();
+    } else if (isIosManualInstall && !isInAppBrowser) {
+      setGuide('ios');
     } else {
-      setShowIosHelp(true);
+      // Android sans fenêtre native, ou navigateur de Facebook/Instagram.
+      setGuide('android');
     }
   };
 
@@ -46,7 +51,10 @@ export const InstallAppButton: React.FC<InstallAppButtonProps> = ({ variant = 'i
         <span>Installer l'application</span>
       </button>
 
-      {showIosHelp && <IosInstallGuide onClose={() => setShowIosHelp(false)} />}
+      {guide === 'ios' && <IosInstallGuide onClose={() => setGuide(null)} />}
+      {guide === 'android' && (
+        <AndroidInstallGuide inAppBrowser={isInAppBrowser} onClose={() => setGuide(null)} />
+      )}
     </>
   );
 };

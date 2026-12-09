@@ -3,10 +3,15 @@ import {createRoot} from 'react-dom/client';
 import {affiliateCodeFromPath, saveAffiliateCode} from './utils/affiliateRef';
 import {REGISTER_PATH} from './utils/routes';
 import {adaptToBridge} from './lib/print/bridgeWebView';
+import {startInstallPromptCapture} from './lib/pwa/installPrompt';
 import './index.css';
 
 // Ouvert dans l'application Android « MoroCash Pont » ; sans effet ailleurs.
 adaptToBridge();
+
+// Avant tout : Chrome propose l'installation une seule fois, parfois avant
+// que l'app (chargée à part) soit prête à l'entendre.
+startInstallPromptCapture();
 
 // Lien d'affilié /a/CODE : le code est gardé pour l'inscription, et le
 // visiteur arrive directement sur « Créer ma boutique ».

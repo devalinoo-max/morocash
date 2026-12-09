@@ -1,64 +1,48 @@
-import { useEffect, useState, useCallback } from 'react';
-
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
-}
-
-function isStandaloneDisplay(): boolean {
-  if (typeof window === 'undefined') return false;
-  const iosStandalone = (window.navigator as unknown as { standalone?: boolean }).standalone;
-  return window.matchMedia('(display-mode: standalone)').matches || iosStandalone === true;
-}
-
-function isIosDevice(): boolean {
-  if (typeof navigator === 'undefined') return false;
-  return /iphone|ipad|ipod/i.test(navigator.userAgent) && !(window as unknown as { MSStream?: unknown }).MSStream;
-}
+import { useSyncExternalStore } from 'react';
+import {
+  getInstallSnapshot,
+  isAndroidDevice,
+  isInAppBrowser,
+  isIosDevice,
+  promptInstall,
+  subscribeInstall,
+} from '../lib/pwa/installPrompt';
+import { bridge } from '../lib/print/drivers/bridge';
 
 /**
- * iOS Safari ne déclenche jamais 'beforeinstallprompt' : il n'existe aucune
- * API pour installer par code. On ne peut que détecter la plateforme et
- * afficher les instructions manuelles (Partager > Sur l'écran d'accueil).
+ * État de l'installation, partagé par tous les composants (l'événement de
+ * Chrome est capté dès le démarrage, voir lib/pwa/installPrompt).
+ *
+ * - Chrome/Edge (ordinateur et Android) : fenêtre d'installation native.
+ * - iPhone/iPad : Apple n'offre aucune API, on montre les gestes (Partager >
+ *   Sur l'écran d'accueil).
+ * - Android sans fenêtre native (Samsung Internet, Firefox, Chrome qui ne l'a
+ *   pas encore proposée, navigateur de Facebook…) : on montre les gestes du menu.
  */
 export function useInstallPrompt() {
-  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [isInstalled, setIsInstalled] = useState(() => isStandaloneDisplay());
+  const { deferredPrompt, isInstalled } = useSyncExternalStore(
+    subscribeInstall,
+    getInstallSnapshot,
+    getInstallSnapshot
+  );
+  // Dans l'application Android « MoroCash Pont », l'installation n'a pas de sens.
+  const inBridge = bridge() !== null;
+  const available = !isInstalled && !inBridge;
   const isIos = isIosDevice();
-
-  useEffect(() => {
-    if (isInstalled) return;
-
-    const handleBeforeInstallPrompt = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e as BeforeInstallPromptEvent);
-    };
-    const handleAppInstalled = () => {
-      setDeferredPrompt(null);
-      setIsInstalled(true);
-    };
-
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-    window.addEventListener('appinstalled', handleAppInstalled);
-    return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-      window.removeEventListener('appinstalled', handleAppInstalled);
-    };
-  }, [isInstalled]);
-
-  const promptInstall = useCallback(async () => {
-    if (!deferredPrompt) return false;
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    setDeferredPrompt(null);
-    return outcome === 'accepted';
-  }, [deferredPrompt]);
+  const isAndroid = isAndroidDevice();
+  const canPromptInstall = available && deferredPrompt !== null;
 
   return {
-    // Vrai bouton natif disponible (Chrome/Edge desktop & Android).
-    canPromptInstall: deferredPrompt !== null,
-    // iOS Safari : pas de prompt natif possible, mais installable via instructions.
-    isIosManualInstall: isIos && !isInstalled,
+    // Vrai bouton natif disponible (Chrome/Edge ordinateur & Android).
+    canPromptInstall,
+    // iOS : pas de fenêtre native possible, installable via instructions.
+    isIosManualInstall: available && isIos,
+    // Android sans fenêtre native : installable via le menu du navigateur.
+    isAndroidManualInstall: available && isAndroid && !canPromptInstall,
+    // Le bouton du téléphone a quelque chose à proposer.
+    canOfferInstall: canPromptInstall || (available && (isIos || isAndroid)),
+    // Navigateur intégré (Facebook, Instagram…) : il faut d'abord ouvrir la page ailleurs.
+    isInAppBrowser: isInAppBrowser(),
     isInstalled,
     promptInstall,
   };
