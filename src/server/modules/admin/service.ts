@@ -15,6 +15,11 @@ import { deleteProductImage } from '@/server/integrations/cloudinary';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+/** Nom à afficher pour une ligne de compta, y compris quand sa boutique a été effacée pour inactivité. */
+function nomBoutique(ligne: { business: { nom: string } | null; boutiqueNom: string | null }): string {
+  return ligne.business?.nom ?? ligne.boutiqueNom ?? 'Boutique supprimée';
+}
+
 type PaidSubscription = Subscription & { plan: Plan };
 
 /**
@@ -98,7 +103,8 @@ export async function getMetrics() {
   const activiteRecente: {
     type: 'INSCRIPTION' | 'PAIEMENT_REUSSI' | 'PAIEMENT_ECHOUE' | 'ANNULATION';
     date: Date;
-    businessId: string;
+    /** null : paiement d'une boutique effacée pour inactivité. */
+    businessId: string | null;
     businessNom: string;
     montant: number | null;
   }[] = [
@@ -107,7 +113,7 @@ export async function getMetrics() {
       type: p.statut === 'REUSSI' ? ('PAIEMENT_REUSSI' as const) : ('PAIEMENT_ECHOUE' as const),
       date: p.createdAt,
       businessId: p.businessId,
-      businessNom: p.business.nom,
+      businessNom: nomBoutique(p),
       montant: p.montant,
     })),
     ...cancellations.map((b) => ({ type: 'ANNULATION' as const, date: b.deletedAt!, businessId: b.id, businessNom: b.nom, montant: null })),
@@ -236,7 +242,7 @@ export async function listSubscriptionPayments(
   return payments.map((p) => ({
     id: p.id,
     businessId: p.businessId,
-    businessNom: p.business.nom,
+    businessNom: nomBoutique(p),
     montant: p.montant,
     formule: p.subscription ? shortPlanName(p.subscription.plan.nom) : null,
     periode: p.subscription?.periode ?? null,
@@ -409,83 +415,13 @@ export async function deleteBusiness(
   }
 
   const { lignes, imagesCloudinary } = await prisma.$transaction(
-    async (tx) => {
-      await setTenantContext(tx, businessId);
-
-      // Récupérées avant la suppression pour nettoyer Cloudinary après coup.
-      const images = await tx.productImage.findMany({
-        where: { product: { businessId } },
-        select: { cloudinaryPublicId: true },
-      });
-
-      const compte: Record<string, number> = {};
-      const effacer = async (cle: string, suppression: () => Promise<{ count: number }>) => {
-        const { count } = await suppression();
-        if (count > 0) compte[cle] = count;
-      };
-
-      // Caisse d'abord : CashMovement cite Payment, CashRegister et User.
-      await effacer('mouvementsCaisse', () => tx.cashMovement.deleteMany({ where: { businessId } }));
-      await effacer('caisses', () => tx.cashRegister.deleteMany({ where: { businessId } }));
-      // Stock : StockMovement cite produit, vente, réception et comptage.
-      await effacer('mouvementsStock', () => tx.stockMovement.deleteMany({ where: { businessId } }));
-      // Expense.receptionId est unique : la dépense part avant sa réception.
-      await effacer('depenses', () => tx.expense.deleteMany({ where: { businessId } }));
-      await effacer('receptions', () => tx.stockReception.deleteMany({ where: { businessId } }));
-      await effacer('comptages', () => tx.stockCount.deleteMany({ where: { businessId } }));
-      // Ventes : paiements, puis lignes (Cascade, comptées explicitement), puis ventes.
-      await effacer('paiements', () => tx.payment.deleteMany({ where: { businessId } }));
-      await effacer('lignesVente', () => tx.orderItem.deleteMany({ where: { order: { businessId } } }));
-      await effacer('ventes', () => tx.order.deleteMany({ where: { businessId } }));
-      await effacer('commerciaux', () => tx.commercial.deleteMany({ where: { businessId } }));
-      // Catalogue : codes et images avant les produits.
-      await effacer('codesBarres', () => tx.productCode.deleteMany({ where: { businessId } }));
-      await effacer('imagesProduit', () => tx.productImage.deleteMany({ where: { product: { businessId } } }));
-      await effacer('produits', () => tx.product.deleteMany({ where: { businessId } }));
-      await effacer('clients', () => tx.customer.deleteMany({ where: { businessId } }));
-      await effacer('categories', () => tx.category.deleteMany({ where: { businessId } }));
-      await effacer('statsJour', () => tx.dailyStats.deleteMany({ where: { businessId } }));
-      await effacer('notifications', () => tx.notification.deleteMany({ where: { businessId } }));
-      // Abonnement : commissions, puis paiements (cités par les commissions),
-      // puis factures et abonnements.
-      await effacer('commissionsAffiliation', () =>
-        tx.affiliateCommission.deleteMany({ where: { businessId } })
-      );
-      await effacer('paiementsAbonnement', () =>
-        tx.subscriptionPayment.deleteMany({ where: { businessId } })
-      );
-      await effacer('factures', () => tx.invoice.deleteMany({ where: { businessId } }));
-      await effacer('abonnements', () => tx.subscription.deleteMany({ where: { businessId } }));
-      await effacer('abonnementsPush', () => tx.pushSubscription.deleteMany({ where: { businessId } }));
-      // Le journal d'audit de la boutique part avec elle ; l'entrée qui trace
-      // CETTE suppression est écrite après, sans businessId (il n'existe plus).
-      await effacer('journalAudit', () => tx.auditLog.deleteMany({ where: { businessId } }));
-      // Sessions et visite guidée tombent en cascade avec les comptes.
-      await effacer('comptes', () => tx.user.deleteMany({ where: { businessId } }));
-
-      await tx.business.delete({ where: { id: businessId } });
-
-      return {
-        lignes: compte,
-        imagesCloudinary: images
-          .map((i) => i.cloudinaryPublicId)
-          .filter((id): id is string => Boolean(id)),
-      };
-    },
+    (tx) => purgeBusinessData(tx, businessId, { nom: business.nom, garderCompta: false }),
     // Une boutique chargée fait beaucoup d'allers-retours, et le pilote Neon
     // en fait un par requête : la marge par défaut (15 s) ne suffit pas.
     { timeout: 60_000, maxWait: 20_000 }
   );
 
-  // Hors transaction : un échec Cloudinary ne doit pas rendre la boutique
-  // à moitié supprimée en base. Au pire une image reste orpheline.
-  for (const publicId of imagesCloudinary) {
-    try {
-      await deleteProductImage(publicId);
-    } catch (error) {
-      console.error(`Cloudinary : image ${publicId} non supprimée`, error);
-    }
-  }
+  await deleteCloudinaryImages(imagesCloudinary);
 
   return {
     nom: business.nom,
@@ -493,3 +429,109 @@ export async function deleteBusiness(
     total: Object.values(lignes).reduce((a, n) => a + n, 0),
   };
 }
+
+export interface PurgeResult {
+  lignes: Record<string, number>;
+  imagesCloudinary: string[];
+}
+
+/**
+ * Efface une boutique et tout ce qui lui est rattaché, dans la transaction
+ * fournie (voir deleteBusiness pour le contexte tenant et l'ordre des clés
+ * étrangères). Partagé par la suppression admin et l'effacement automatique
+ * des boutiques inactives (inactiveBusinesses.ts).
+ *
+ * garderCompta : la comptabilité de MoroCash (abonnements, paiements
+ * d'abonnement, factures, commissions d'affiliés) n'est pas effacée mais
+ * détachée de la boutique, avec son nom recopié pour rester lisible.
+ */
+export async function purgeBusinessData(
+  tx: Prisma.TransactionClient,
+  businessId: string,
+  opts: { nom: string; garderCompta: boolean }
+): Promise<PurgeResult> {
+  await setTenantContext(tx, businessId);
+
+  // Récupérées avant la suppression pour nettoyer Cloudinary après coup.
+  const images = await tx.productImage.findMany({
+    where: { product: { businessId } },
+    select: { cloudinaryPublicId: true },
+  });
+
+  const compte: Record<string, number> = {};
+  const effacer = async (cle: string, suppression: () => Promise<{ count: number }>) => {
+    const { count } = await suppression();
+    if (count > 0) compte[cle] = count;
+  };
+
+  // Caisse d'abord : CashMovement cite Payment, CashRegister et User.
+  await effacer('mouvementsCaisse', () => tx.cashMovement.deleteMany({ where: { businessId } }));
+  await effacer('caisses', () => tx.cashRegister.deleteMany({ where: { businessId } }));
+  // Stock : StockMovement cite produit, vente, réception et comptage.
+  await effacer('mouvementsStock', () => tx.stockMovement.deleteMany({ where: { businessId } }));
+  // Expense.receptionId est unique : la dépense part avant sa réception.
+  await effacer('depenses', () => tx.expense.deleteMany({ where: { businessId } }));
+  await effacer('receptions', () => tx.stockReception.deleteMany({ where: { businessId } }));
+  await effacer('comptages', () => tx.stockCount.deleteMany({ where: { businessId } }));
+  // Ventes : paiements, puis lignes (Cascade, comptées explicitement), puis ventes.
+  await effacer('paiements', () => tx.payment.deleteMany({ where: { businessId } }));
+  await effacer('lignesVente', () => tx.orderItem.deleteMany({ where: { order: { businessId } } }));
+  await effacer('ventes', () => tx.order.deleteMany({ where: { businessId } }));
+  await effacer('commerciaux', () => tx.commercial.deleteMany({ where: { businessId } }));
+  // Catalogue : codes et images avant les produits.
+  await effacer('codesBarres', () => tx.productCode.deleteMany({ where: { businessId } }));
+  await effacer('imagesProduit', () => tx.productImage.deleteMany({ where: { product: { businessId } } }));
+  await effacer('produits', () => tx.product.deleteMany({ where: { businessId } }));
+  await effacer('clients', () => tx.customer.deleteMany({ where: { businessId } }));
+  await effacer('categories', () => tx.category.deleteMany({ where: { businessId } }));
+  await effacer('statsJour', () => tx.dailyStats.deleteMany({ where: { businessId } }));
+  await effacer('notifications', () => tx.notification.deleteMany({ where: { businessId } }));
+  if (opts.garderCompta) {
+    const detacher = { businessId: null, boutiqueNom: opts.nom };
+    await effacer('commissionsAffiliationGardees', () =>
+      tx.affiliateCommission.updateMany({ where: { businessId }, data: detacher })
+    );
+    await effacer('paiementsAbonnementGardes', () =>
+      tx.subscriptionPayment.updateMany({ where: { businessId }, data: detacher })
+    );
+    await effacer('facturesGardees', () => tx.invoice.updateMany({ where: { businessId }, data: { businessId: null } }));
+    await effacer('abonnementsGardes', () =>
+      tx.subscription.updateMany({ where: { businessId }, data: { businessId: null } })
+    );
+  } else {
+    // Abonnement : commissions, puis paiements (cités par les commissions),
+    // puis factures et abonnements.
+    await effacer('commissionsAffiliation', () => tx.affiliateCommission.deleteMany({ where: { businessId } }));
+    await effacer('paiementsAbonnement', () => tx.subscriptionPayment.deleteMany({ where: { businessId } }));
+    await effacer('factures', () => tx.invoice.deleteMany({ where: { businessId } }));
+    await effacer('abonnements', () => tx.subscription.deleteMany({ where: { businessId } }));
+  }
+  await effacer('abonnementsPush', () => tx.pushSubscription.deleteMany({ where: { businessId } }));
+  // Le journal d'audit de la boutique part avec elle ; l'entrée qui trace
+  // CETTE suppression est écrite après, sans businessId (il n'existe plus).
+  await effacer('journalAudit', () => tx.auditLog.deleteMany({ where: { businessId } }));
+  // Sessions et visite guidée tombent en cascade avec les comptes.
+  await effacer('comptes', () => tx.user.deleteMany({ where: { businessId } }));
+
+  await tx.business.delete({ where: { id: businessId } });
+
+  return {
+    lignes: compte,
+    imagesCloudinary: images.map((i) => i.cloudinaryPublicId).filter((id): id is string => Boolean(id)),
+  };
+}
+
+/**
+ * Hors transaction : un échec Cloudinary ne doit pas rendre la boutique
+ * à moitié supprimée en base. Au pire une image reste orpheline.
+ */
+export async function deleteCloudinaryImages(publicIds: string[]): Promise<void> {
+  for (const publicId of publicIds) {
+    try {
+      await deleteProductImage(publicId);
+    } catch (error) {
+      console.error(`Cloudinary : image ${publicId} non supprimée`, error);
+    }
+  }
+}
+

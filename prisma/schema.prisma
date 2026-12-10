@@ -251,8 +251,10 @@ model Business {
 
 model Subscription {
   id        String    @id @default(cuid())
-  businessId String
-  business  Business  @relation(fields: [businessId], references: [id])
+  // null = boutique effacée pour inactivité : la compta de MoroCash reste
+  // (voir modules/admin/inactiveBusinesses.ts).
+  businessId String?
+  business  Business? @relation(fields: [businessId], references: [id])
   planId    String
   plan      Plan      @relation(fields: [planId], references: [id])
   periode   SubPeriod
@@ -269,8 +271,11 @@ model Subscription {
 
 model SubscriptionPayment {
   id                  String       @id @default(cuid())
-  businessId          String
-  business            Business     @relation(fields: [businessId], references: [id])
+  // null = boutique effacée pour inactivité ; son nom reste dans boutiqueNom.
+  businessId          String?
+  business            Business?    @relation(fields: [businessId], references: [id])
+  // Nom de la boutique, recopié au moment où elle est effacée pour inactivité.
+  boutiqueNom         String?
   subscriptionId      String?
   subscription        Subscription? @relation(fields: [subscriptionId], references: [id])
   montant             Int
@@ -300,8 +305,9 @@ model SubscriptionPayment {
 
 model Invoice {
   id             String   @id @default(cuid())
-  businessId     String
-  business       Business @relation(fields: [businessId], references: [id])
+  // null = boutique effacée pour inactivité.
+  businessId     String?
+  business       Business? @relation(fields: [businessId], references: [id])
   numero         String   @unique
   subscriptionId String?
   subscription   Subscription? @relation(fields: [subscriptionId], references: [id])
@@ -1035,8 +1041,10 @@ model AffiliateCommission {
   id                    String              @id @default(cuid())
   affiliateId           String
   affiliate             Affiliate           @relation(fields: [affiliateId], references: [id])
-  businessId            String
-  business              Business            @relation(fields: [businessId], references: [id])
+  // null = boutique effacée pour inactivité ; son nom reste dans boutiqueNom.
+  businessId            String?
+  business              Business?           @relation(fields: [businessId], references: [id])
+  boutiqueNom           String?
   subscriptionPaymentId String              @unique
   subscriptionPayment   SubscriptionPayment @relation(fields: [subscriptionPaymentId], references: [id])
   planCode              String

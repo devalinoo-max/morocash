@@ -178,6 +178,11 @@ export function activatePaidSubscription(input: {
   payload: unknown;
 }) {
   const { payment } = input;
+  const businessId = payment.businessId;
+  if (!businessId) {
+    // Boutique effacée pour inactivité : l'abonnement n'a plus où s'appliquer.
+    throw new Error(`Paiement ${payment.referenceInterne} : sa boutique a été effacée, activation impossible.`);
+  }
   return prisma.$transaction(async (tx) => {
     const claimed = await tx.subscriptionPayment.updateMany({
       where: { id: payment.id, statut: 'INITIE' },
@@ -190,7 +195,7 @@ export function activatePaidSubscription(input: {
     });
     if (claimed.count === 0 || !payment.subscription) return false;
 
-    const business = await tx.business.findUniqueOrThrow({ where: { id: payment.businessId } });
+    const business = await tx.business.findUniqueOrThrow({ where: { id: businessId } });
     const planActuel = business.planId ? await tx.plan.findUnique({ where: { id: business.planId } }) : null;
     const now = new Date();
     // Seule règle de prolongation (computeRenewal) : fin actuelle + N mois si

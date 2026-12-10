@@ -151,12 +151,14 @@ export default async function AdminDashboardPage() {
                   {a.businessNom}
                   {a.montant !== null && <span className="font-normal text-slate-500"> · {formatMoney(a.montant)}</span>}
                 </span>
-                <Link
-                  href={`/admin/audit-logs?businessId=${a.businessId}`}
-                  className="shrink-0 text-xs font-semibold text-indigo-600 hover:text-indigo-500"
-                >
-                  Détail
-                </Link>
+                {a.businessId && (
+                  <Link
+                    href={`/admin/audit-logs?businessId=${a.businessId}`}
+                    className="shrink-0 text-xs font-semibold text-indigo-600 hover:text-indigo-500"
+                  >
+                    Détail
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

@@ -164,7 +164,7 @@ export async function getAffiliateDashboard(affiliate: {
     ...data.commissions.map((c) => ({
       type: c.renouvellement ? ('RENOUVELLEMENT' as const) : ('PAIEMENT' as const),
       date: c.createdAt,
-      boutique: c.business.nom,
+      boutique: c.business?.nom ?? c.boutiqueNom ?? 'Boutique supprimée',
       planCode: c.planCode,
       mois: c.mois,
       montant: c.montant,

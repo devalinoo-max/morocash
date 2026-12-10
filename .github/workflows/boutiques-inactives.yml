@@ -1,0 +1,21 @@
+# Effacement automatique des boutiques sans aucune activité depuis 5 mois
+# (voir src/server/modules/admin/inactiveBusinesses.ts). Une fois par jour,
+# à 3 h UTC ; au plus 25 boutiques par passage, le reste part le lendemain.
+# Le secret CRON_SECRET doit être le même que dans Vercel (projet morocash).
+name: Boutiques inactives
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  effacer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Effacer les boutiques inactives depuis 5 mois
+        run: |
+          curl --fail-with-body -sS -m 120 \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            https://morocash.vercel.app/api/cron/boutiques-inactives

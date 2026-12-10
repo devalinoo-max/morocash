@@ -29,7 +29,9 @@ export class WhatsappSendError extends Error {
  * Côte d'Ivoire : 10 chiffres avec le 0 de tête.
  * À VÉRIFIER au premier envoi réel en Côte d'Ivoire : si Meta répond une erreur
  * sur le numéro destinataire, retenter sans le 0 de tête et garder la forme
- * qui passe. Résultat du test : à noter ici — pas encore exécuté.
+ * qui passe. Résultat du test (12/11/2026, +225 07 49 76 81 98) : la forme AVEC le 0 de
+ * tête est acceptée par Meta (message_status "accepted"). Meta la range sous
+ * wa_id 22549768198, il fait donc lui-même la conversion. Garder cette forme.
  */
 export function toWhatsappRecipient(internationalPhone: string): string {
   return internationalPhone;

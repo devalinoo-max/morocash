@@ -61,7 +61,8 @@ export interface AdminAuditLog {
 
 export interface AdminSubscriptionPayment {
   id: string;
-  businessId: string;
+  /** null : boutique effacée pour inactivité (businessNom garde son nom). */
+  businessId: string | null;
   businessNom: string;
   montant: number;
   formule: string | null;

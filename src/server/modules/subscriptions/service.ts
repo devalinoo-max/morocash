@@ -272,7 +272,9 @@ async function reconcile(payment: SubscriptionPaymentWithPlan): Promise<Subscrip
 }
 
 async function handleCompleted(payment: SubscriptionPaymentWithPlan, deposit: PawapayDeposit) {
-  const business = await findBusinessById(payment.businessId);
+  // Boutique effacée pour inactivité (businessId vidé) : pas d'activation, le
+  // contrôle ci-dessous tombe en « à régler à la main ».
+  const business = payment.businessId ? await findBusinessById(payment.businessId) : null;
   const amountMatches = Number(deposit.amount) === payment.montant;
   const currencyMatches = !!business && deposit.currency === business.devise;
 
