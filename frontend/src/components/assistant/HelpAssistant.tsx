@@ -243,7 +243,7 @@ export const HelpAssistant: React.FC<HelpAssistantProps> = ({ aboveInstallBanner
   // Position : au-dessus de la barre du bas sur téléphone, dans le coin sur
   // ordinateur ; un cran plus haut quand le bouton d'installation (téléphone)
   // ou la bannière d'installation (ordinateur) est là.
-  const position = `${installButtonShown ? 'bottom-[8.5rem]' : 'bottom-20'} ${
+  const position = `${installButtonShown ? 'bottom-[9.5rem]' : 'bottom-20'} ${
     aboveInstallBanner ? 'md:bottom-[5.5rem]' : 'md:bottom-6'
   }`;
 

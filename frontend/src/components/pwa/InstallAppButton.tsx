@@ -26,7 +26,8 @@ export const InstallAppButton: React.FC<InstallAppButtonProps> = ({ variant = 'i
   const baseClasses =
     variant === 'floating'
       ? // Téléphone seulement : sur ordinateur, c'est la bannière d'installation.
-        'md:hidden fixed bottom-20 right-4 z-30 shadow-xl'
+        // bottom-24 : au-dessus du gros bouton « + Créer » qui dépasse de la barre du bas.
+        'md:hidden fixed bottom-24 right-4 z-30 shadow-xl'
       : '';
 
   const handleClick = () => {
