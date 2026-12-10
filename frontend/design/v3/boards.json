@@ -1,0 +1,29 @@
+{
+  "defaults": { "model": "openai/gpt-image-2", "quality": "high", "aspect_ratio": "16:9" },
+  "requests": [
+    {
+      "name": "storyboard",
+      "prompt": "Film storyboard sheet: 6 keyframes of ONE single continuous camera move, laid out as a clean 3x2 grid of 16:9 panels, NOT six different scenes. Warm cinematic macro film, deep bottle-green shadows #0F231D, single saffron #E3A63A oil-lantern key light from the right, worn dark wooden market stall, shallow depth of field, 85mm macro lens, slow continuous dolly forward and slight rise. Panel 1: a messy pile of loose silver and brass coins and folded banknotes (no printing visible) on a worn wooden West African market stall at dusk, an oil lantern glowing at the right edge. Panel 2: closer on the messy pile, coins overlapping. Panel 3: the coins begin sliding across the wood and stacking themselves into small neat columns. Panel 4: a row of neat coin stacks of increasing height. Panel 5: the stacks rise like a bar chart, the camera rising slightly. Panel 6: closing beauty shot, the ascending coin stacks beside a dark smartphone lying on the wood, its screen softly glowing saffron, deep green shadows. No readable text, no letters, no logos, no watermark, no captions."
+    },
+    {
+      "name": "board-02-constat",
+      "prompt": "website design mockup, desktop landing page section, split layout: left half a tall photo of a West African shopkeeper counting coins by an oil lantern at dusk in a small shop, graded with deep bottle-green shadows and saffron highlights; right half a small uppercase label 'CONSTAT TERRAIN', headline 'Ce que le cahier ne te dit pas', then a list of four rows separated by hairline rules, each row with a small saffron line icon, a bold title ('Tu ne sais pas ce qui te reste', 'Tu ne sais plus qui te doit', 'Tu confonds vendre et gagner', 'Ton cahier finit par se perdre') and one line of muted text, background deep bottle green #0F231D, bone text #F0E9DA, single saffron accent #E3A63A, expressive grotesk display typography (Bricolage Grotesque style), square corners, fine grain texture, award-winning web design, high detail, no watermark, no browser chrome"
+    },
+    {
+      "name": "board-03-journee",
+      "prompt": "website design mockup, desktop landing page section, horizontal timeline across the full width, headline 'Ta journée avec MoroCash' top-left, a single thin saffron #E3A63A line running left to right with three stops 'Le matin' 'Pendant la journée' 'Le soir', each stop with a custom saffron line icon (rising sun, basket, stacked coins), a big monospace time '7 h' '12 h' '20 h', a bold short title and two lines of copy, deep bottle green background #0F231D, bone text #F0E9DA, expressive grotesk display (Bricolage Grotesque style), monospace numerals (JetBrains Mono style), generous spacing, top-left lead composition, square corners, award-winning web design, high detail, no watermark, no browser chrome"
+    },
+    {
+      "name": "board-04-metiers-galerie",
+      "prompt": "website design mockup, desktop landing page section, headline 'Fait pour ton métier' huge at top center, below a gallery of three tall 4:5 portrait photos placed at staggered heights (left high, middle low, right middle): a young Ivorian woman selling clothes on WhatsApp with her phone, a shopkeeper behind the counter of a small Abidjan grocery, a seamstress at her sewing machine, all graded warm with deep bottle-green shadows #0F231D and saffron #E3A63A highlights, under each photo a bold caption and one muted line, background deep bottle green #0F231D, bone text #F0E9DA, expressive grotesk display (Bricolage Grotesque style), square corners, off-grid editorial composition, award-winning web design, high detail, no watermark, no browser chrome"
+    },
+    {
+      "name": "board-05-citation-tarifs",
+      "prompt": "website design mockup, desktop landing page, top: one giant full-width testimonial quote in bold bone #F0E9DA type 'Je croyais gagner beaucoup parce que la caisse était pleine. En vrai je perdais sur deux produits.' with a small round portrait and monospace caption 'Prêt-à-porter, Cocody', two smaller quotes side by side below; bottom: a pricing table laid out in horizontal rows instead of cards, one row per plan 'Essai' '0 F · 30 jours', 'Solo' '9 900 F / mois', 'Business' '19 900 F / mois', each row with plan name, monospace price, a short 'pour qui' line, and an underlined link 'Choisir →' at the far right, hairline rules between rows, the Business row on a slightly lighter green surface #16302A, background deep bottle green #0F231D, single saffron accent #E3A63A, expressive grotesk display (Bricolage Grotesque style), square corners, award-winning web design, high detail, no watermark, no browser chrome"
+    },
+    {
+      "name": "board-06-faq-final",
+      "prompt": "website design mockup, desktop landing page end of page: an FAQ accordion titled 'Questions franches' with five rows separated by hairline rules and a saffron plus sign at the right of each row, one row open showing a short answer; then a full-bleed solid saffron #E3A63A band with an enormous deep green #0F231D bold headline 'Ce soir, compte ce qui te reste.' left aligned and one big deep-green rectangular button 'Essayer gratuitement'; then a deep green footer with small link columns and the word 'MOROCASH' set gigantic in bone color, cropped by the bottom edge of the page, expressive grotesk display (Bricolage Grotesque style), square corners, flat colors, award-winning web design, high detail, no watermark, no browser chrome"
+    }
+  ]
+}

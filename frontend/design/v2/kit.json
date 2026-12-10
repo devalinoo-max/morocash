@@ -1,0 +1,40 @@
+{
+  "defaults": { "model": "openai/gpt-image-2", "quality": "high" },
+  "requests": [
+    {
+      "name": "vendeuse",
+      "aspect_ratio": "4:5",
+      "prompt": "photograph, a smiling Ivorian woman in her late twenties wearing a wax-print dress, selling on WhatsApp, holding her phone and checking an order next to neat stacks of folded wax-print fabric in her small room-shop in Abidjan, warm lamp key light from upper left, shadows tinted violet #6E5CF0, deep ink-navy #0A0B14 background falling into darkness, shallow depth of field, editorial commercial grade, natural skin, no readable screen, no signs, no text, no logos, no watermark"
+    },
+    {
+      "name": "boutiquier",
+      "aspect_ratio": "16:9",
+      "prompt": "photograph, a confident Ivorian shopkeeper in his forties leaning on the counter of his small grocery boutique in Adjamé, Abidjan, shelves of cans, oil bottles and rice bags behind him, a small scale on the counter, warm lamp key light from upper left, shadows tinted violet #6E5CF0, dark ink-navy #0A0B14 atmosphere, shallow depth of field, editorial commercial grade, natural skin, no readable labels, no signs, no text, no logos, no watermark"
+    },
+    {
+      "name": "coiffeuse",
+      "aspect_ratio": "16:9",
+      "prompt": "photograph, a focused Ivorian hairdresser in her thirties braiding a client's hair in a small salon in Abidjan, mirror lights softly blurred, combs and hair extensions on a shelf, warm lamp key light from upper left, shadows tinted violet #6E5CF0, dark ink-navy #0A0B14 atmosphere, shallow depth of field, editorial commercial grade, natural skin, no posters, no signs, no text, no logos, no watermark"
+    },
+    {
+      "name": "portrait-cosmetiques",
+      "aspect_ratio": "1:1",
+      "prompt": "portrait photograph, an Ivorian woman in her thirties who sells cosmetics in Yopougon, Abidjan, warm smile, shelves of creams softly blurred behind her, warm lamp key light from upper left, shadows tinted violet #6E5CF0, dark ink-navy #0A0B14 background, head and shoulders, editorial commercial grade, natural skin, no text, no logos, no watermark"
+    },
+    {
+      "name": "portrait-alimentation",
+      "aspect_ratio": "1:1",
+      "prompt": "portrait photograph, an Ivorian man in his fifties who runs a food store in Adjamé, Abidjan, calm proud expression, sacks of rice softly blurred behind him, warm lamp key light from upper left, shadows tinted violet #6E5CF0, dark ink-navy #0A0B14 background, head and shoulders, editorial commercial grade, natural skin, no text, no logos, no watermark"
+    },
+    {
+      "name": "portrait-pret-a-porter",
+      "aspect_ratio": "1:1",
+      "prompt": "portrait photograph, a stylish Ivorian man in his early thirties who runs a ready-to-wear clothing shop in Cocody, Abidjan, slight smile, clothing rack softly blurred behind him, warm lamp key light from upper left, shadows tinted violet #6E5CF0, dark ink-navy #0A0B14 background, head and shoulders, editorial commercial grade, natural skin, no text, no logos, no watermark"
+    },
+    {
+      "name": "og-scene",
+      "aspect_ratio": "16:9",
+      "prompt": "wide social card scene, a worn paper sales notebook lying open on a dark wooden market table at left being overtaken by a sleek black smartphone standing right of center whose screen glows with abstract rising green #22D98B bars, a few coins and a folded wax-print fabric, warm lamp light, violet #6E5CF0 rim light, deep ink-navy #0A0B14 background, open negative space on the left for a title, bold commercial grade, no text, no letters, no logos, no watermark"
+    }
+  ]
+}

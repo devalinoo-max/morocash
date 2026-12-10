@@ -1,0 +1,8 @@
+== desktop (1440x900) ==
+OK film : temps vidéo par chapitre = [0.02, 2.48, 4.94, 7.4]
+== mobile (390x844) ==
+À VÉRIFIER sort de l'écran : li.shrink-0.w-[78vw]
+À VÉRIFIER sort de l'écran : img.w-full.aspect-[4/5]
+À VÉRIFIER sort de l'écran : h3.display.text-[clamp(1.75rem,2.6vw,2.25rem)]
+À VÉRIFIER sort de l'écran : p.text-[var(--muted)].mt-1
+OK film : temps vidéo par chapitre = [0.02, 2.48, 4.94, 7.4]

@@ -1,0 +1,29 @@
+{
+  "defaults": { "model": "openai/gpt-image-2", "quality": "high", "aspect_ratio": "16:9" },
+  "requests": [
+    {
+      "name": "storyboard",
+      "prompt": "Film storyboard sheet: 6 keyframes of ONE single continuous camera move, laid out as a clean 3x2 grid of 16:9 panels, NOT six different scenes. Dark cinematic product film, deep ink-navy background #0A0B14, single warm key light from upper left, soft violet #6E5CF0 rim light, green #22D98B glow only at the end, shallow depth of field, 50mm lens, slow continuous push-in. Panel 1: a worn paper sales notebook closed on a dark wooden West African market table, warm lamp glow, a few CFA coins and a folded wax-print fabric at the edge. Panel 2: the notebook lies open, handwritten columns of crossed-out numbers, slightly closer. Panel 3: closer, the pages lift and curl into the air. Panel 4: the floating pages fold and glow violet, turning into thin planes of light. Panel 5: the light planes assemble into a sleek black smartphone floating center frame. Panel 6: the smartphone screen glows with abstract rising green bars, closing beauty shot, dark seamless background. No readable text, no letters, no logos, no watermark, no captions."
+    },
+    {
+      "name": "board-02-chiffres-comparatif",
+      "prompt": "website design mockup, desktop landing page section, oversized metrics strip followed by a comparison table, deep ink-navy theme background #0A0B14, off-white text #F3F3FA, single violet accent #6E5CF0 and green #22D98B used only for positive check marks, bold geometric grotesk typography (Plus Jakarta Sans ExtraBold style) with monospace numerals (Space Mono style), four giant numbers in a row '10 s' '3 min' '30 j' '0' each with a tiny caption 'par vente' 'pour démarrer' 'gratuits' 'carte bancaire', below an editorial Swiss-grid table titled 'Cahier, Excel ou MoroCash ?' comparing three columns 'Cahier' 'Excel' 'MoroCash' over 8 rows, thin hairline rules, the MoroCash column highlighted by a solid violet vertical band with white check marks, top-left lead composition, generous spacing, award-winning web design, high detail, no watermark, no browser chrome"
+    },
+    {
+      "name": "board-04-metiers",
+      "prompt": "website design mockup, desktop landing page section titled 'MoroCash s'adapte à ton métier', headline top-left, asymmetric bento grid of exactly 3 cells with no gaps between them: one tall left cell with a warm photo of a young Ivorian woman selling on WhatsApp holding her phone near fabric bundles, one wide top-right cell with a shopkeeper in a small Abidjan boutique with shelves, one bottom-right cell with a hairdresser braiding hair, each photo graded dark with violet #6E5CF0 shadows, a short bold title and one line of copy laid over the bottom of each cell, deep ink-navy #0A0B14 background, off-white #F3F3FA type, bold geometric grotesk (Plus Jakarta Sans style), 14px rounded corners, award-winning web design, high detail, no watermark, no browser chrome"
+    },
+    {
+      "name": "board-05-temoignages",
+      "prompt": "website design mockup, desktop landing page section, staggered testimonial wall, headline 'Ce qu'ils en disent' at left, three quotes in large bold type staggered at different heights like an editorial magazine spread, each with a small square portrait photo of a West African shop owner, name and trade in small monospace caption, one quote highlights the amount '60 000 F' in green #22D98B, deep ink-navy background #0A0B14, off-white text #F3F3FA, violet #6E5CF0 used only for a thin quotation mark, offset off-grid composition, no cards, hairline dividers, award-winning web design, high detail, no watermark, no browser chrome"
+    },
+    {
+      "name": "board-06-tarifs",
+      "prompt": "website design mockup, desktop landing page pricing section, three pricing columns of deliberately unequal widths: narrow 'Essai' column '0 F' '30 jours', medium 'Solo' column '9 900 F / mois', widest 'Business' column '19 900 F / mois' with a green #22D98B accent border, prices in large monospace numerals (Space Mono style), short feature lists with hairline rules, each column ends with a full-width outlined button row 'Choisir', a giant faint letter 'F' watermark in the background behind the columns, deep ink-navy theme #0A0B14, off-white text #F3F3FA, violet accent #6E5CF0, bold geometric grotesk headline 'Un prix clair. Pas de surprise.', 14px rounded corners, award-winning web design, high detail, no watermark, no browser chrome"
+    },
+    {
+      "name": "board-07-final",
+      "prompt": "website design mockup, desktop landing page closing section, a full-bleed solid violet #6E5CF0 band with an enormous bold off-white headline 'Ce soir, sais-tu ce que tu as gagné ?' stacked and centered, one giant white rectangular button 'Essayer gratuitement' with ink-navy text below, then a minimal dark ink-navy #0A0B14 footer with small logo M, three short link columns and a monospace WhatsApp link, bold geometric grotesk (Plus Jakarta Sans style), stacked centered composition, flat colors, no gradients, award-winning web design, high detail, no watermark, no browser chrome"
+    }
+  ]
+}

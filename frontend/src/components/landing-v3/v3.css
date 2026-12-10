@@ -1,0 +1,216 @@
+/* Landing /v3 : identité neuve "Les pièces se rangent". Palette et typo
+   verrouillées dans frontend/design/v3/design-brief.md. Tout est préfixé .lv3. */
+
+.lv3 {
+  --bg: #0f231d;
+  --surface: #16302a;
+  --line: #284a40;
+  --ink: #f0e9da;
+  --muted: #a8b5a9;
+  --saffron: #e3a63a;
+  position: relative;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  user-select: text;
+  overflow-x: clip;
+}
+
+/* Grain fin, la matière de l'étal */
+.lv3::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.lv3 .mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 500;
+}
+
+.lv3 .display {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-variation-settings: 'wdth' 75;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.lv3 :focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 3px;
+}
+
+/* Film */
+.lv3 .sf__title {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 75;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  font-size: clamp(2.75rem, 6.4vw, 5.25rem);
+}
+.lv3 .sf__body {
+  font-size: 1.1875rem;
+}
+.lv3 .sf__tags li {
+  border-radius: 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+/* ── Boutons (un style par composant, voir buttons.tsx) ────────────────── */
+
+.lv3-navstart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--saffron);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.875rem;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.3s;
+}
+.lv3-navstart::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--saffron);
+  transform: translateY(101%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lv3-navstart:hover {
+  color: var(--bg);
+}
+.lv3-navstart:hover::before {
+  transform: translateY(0);
+}
+
+.lv3-login {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.lv3-login:hover {
+  color: var(--saffron);
+}
+
+.lv3-herocta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.1rem 1.5rem 1.1rem 1.75rem;
+  background: var(--saffron);
+  color: var(--bg);
+  font-weight: 800;
+  font-size: 1.125rem;
+  transition: transform 0.15s, background-color 0.2s;
+}
+.lv3-herocta svg {
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lv3-herocta:hover {
+  background: #edb24a;
+}
+.lv3-herocta:hover svg {
+  transform: rotate(-45deg);
+}
+.lv3-herocta:active {
+  transform: translateY(1px);
+}
+
+.lv3-rowlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.9375rem;
+  color: var(--saffron);
+  background-image: linear-gradient(var(--saffron), var(--saffron));
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 3px;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lv3-row:hover .lv3-rowlink,
+.lv3-rowlink:hover {
+  background-size: 100% 1.5px;
+}
+
+.lv3-faqtoggle {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  position: relative;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lv3-faqtoggle::before,
+.lv3-faqtoggle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  background: var(--saffron);
+  transform: translate(-50%, -50%);
+}
+.lv3-faqtoggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.lv3 details[open] .lv3-faqtoggle {
+  transform: rotate(45deg);
+}
+.lv3 summary {
+  list-style: none;
+  cursor: pointer;
+}
+.lv3 summary::-webkit-details-marker {
+  display: none;
+}
+
+.lv3-finalcta {
+  display: inline-block;
+  padding: 1.5rem 3rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+.lv3-finalcta:active {
+  transform: scale(0.98);
+}
+
+.lv3-walink {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.875rem;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+.lv3-walink:hover {
+  color: var(--saffron);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv3 *,
+  .lv3 *::before,
+  .lv3 *::after {
+    transition: none !important;
+  }
+}

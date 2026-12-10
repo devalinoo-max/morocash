@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-09T14:27:43.998Z",
+        "reason": "Police de la marque MoroCash, verrouillée dans frontend/design/v2/design-brief.md et index.html ; l'utilisateur a demandé de tout faire selon son design system"
+      }
+    ]
+  }
+}

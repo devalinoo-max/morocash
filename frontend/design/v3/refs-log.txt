@@ -1,0 +1,7 @@
+OK v3\refs\board-03-journee.png (63s | coût 0.13026 $)
+OK v3\refs\board-06-faq-final.png (64s | coût 0.130235 $)
+OK v3\refs\board-05-citation-tarifs.png (69s | coût 0.130555 $)
+OK v3\refs\board-04-metiers-galerie.png (72s | coût 0.130275 $)
+OK v3\refs\board-02-constat.png (75s | coût 0.13042 $)
+OK v3\refs\storyboard.png (75s | coût 0.13064 $)
+Terminé : 6/6 réussies.

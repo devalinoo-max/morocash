@@ -1,0 +1,40 @@
+{
+  "defaults": { "model": "openai/gpt-image-2", "quality": "high" },
+  "requests": [
+    {
+      "name": "il-heros",
+      "aspect_ratio": "4:5",
+      "prompt": "flat vector cartoon illustration, clean bold dark-brown outlines, soft cel shading, a joyful Ivorian woman shopkeeper in her late twenties, three-quarter body from head to knees, wearing a long violet wax-print dress with lavender and white circular motifs and a matching violet headwrap, gold hoop earrings, one hand on her hip, the other holding a black smartphone and looking at it with a confident smile, palette violet #6B5CF6, lavender #EFEDFF, warm brown skin, small emerald #2BD47D accent on a bracelet, character isolated on a pure solid white background, nothing behind her, no ground shadow, no scenery, no text, no letters, no logos, no watermark"
+    },
+    {
+      "name": "il-constat",
+      "aspect_ratio": "1:1",
+      "prompt": "flat vector cartoon illustration, clean bold dark-brown outlines, soft cel shading, a tired Ivorian shopkeeper man in his forties sitting at a small wooden counter, scratching his head, staring at an open paper notebook full of scribbles, loose receipts, a calculator and a few coins scattered around, small question marks floating above his head, wearing a green apron over a white shirt, palette violet #6B5CF6, lavender, emerald #2BD47D, warm brown skin, the whole group isolated on a pure solid white background, no ground shadow, no room scenery, no readable text, no letters, no logos, no watermark"
+    },
+    {
+      "name": "il-vendeuse",
+      "aspect_ratio": "1:1",
+      "prompt": "flat vector cartoon illustration, clean bold dark-brown outlines, soft cel shading, a smiling young Ivorian woman reseller of clothes, white t-shirt and violet skirt, violet and yellow patterned headwrap, holding a smartphone, a small clothes rail with violet and green dresses beside her and a pile of folded wax-print fabrics on a little table, a violet shopping bag, palette violet #6B5CF6, lavender, emerald #2BD47D, warm brown skin, the whole group isolated on a pure solid white background, no ground shadow, no room scenery, no text, no letters, no logos, no watermark"
+    },
+    {
+      "name": "il-epicier",
+      "aspect_ratio": "1:1",
+      "prompt": "flat vector cartoon illustration, clean bold dark-brown outlines, soft cel shading, a friendly bearded Ivorian grocer in his thirties behind a small wooden counter, green polo shirt and dark apron, a basket of tomatoes, bananas and vegetables on the counter, a short shelf behind him with oil bottles, rice bags and cans, palette violet #6B5CF6, lavender, emerald #2BD47D, warm brown skin, the whole group isolated on a pure solid white background, no ground shadow, no walls, no readable labels, no text, no letters, no logos, no watermark"
+    },
+    {
+      "name": "il-coiffeuse",
+      "aspect_ratio": "1:1",
+      "prompt": "flat vector cartoon illustration, clean bold dark-brown outlines, soft cel shading, a cheerful Ivorian hairdresser in her thirties with a high bun, black top, braiding the long box braids of a smiling client seated in front of her wearing a violet salon cape, a round mirror and a small shelf with violet product bottles, a potted plant, palette violet #6B5CF6, lavender, emerald #2BD47D, warm brown skin, the whole group isolated on a pure solid white background, no ground shadow, no walls, no text, no letters, no logos, no watermark"
+    },
+    {
+      "name": "il-faq",
+      "aspect_ratio": "1:1",
+      "prompt": "flat vector cartoon illustration, clean bold dark-brown outlines, soft cel shading, a calm Ivorian woman in her thirties, waist-up portrait, violet floral wax-print blouse and violet headwrap, gold earrings, holding a smartphone with both hands and reading it with a gentle smile, palette violet #6B5CF6, lavender, white motifs, warm brown skin, character isolated on a pure solid white background, nothing behind her, no ground shadow, no text, no letters, no logos, no watermark"
+    },
+    {
+      "name": "il-final",
+      "aspect_ratio": "16:9",
+      "prompt": "flat vector cartoon illustration, clean bold dark-brown outlines, soft cel shading, a jubilant bearded Ivorian shopkeeper raising both fists in celebration, laughing, white shirt with violet embroidered collar and a plain violet apron, standing behind a short wooden counter with a closed notebook, a pen, a smartphone on a stand and a basket of vegetables, a plain violet paper bag, palette violet #6B5CF6, lavender, emerald #2BD47D, warm brown skin, the whole group isolated on a pure solid white background, no ground shadow, no shelves, no walls, no text, no letters, no logos on the apron or bag, no watermark"
+    }
+  ]
+}

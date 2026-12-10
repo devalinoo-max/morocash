@@ -1,0 +1,40 @@
+{
+  "defaults": { "model": "openai/gpt-image-2", "quality": "high" },
+  "requests": [
+    {
+      "name": "icones",
+      "aspect_ratio": "1:1",
+      "prompt": "icon set, 6 consistent line glyphs arranged in a 3x2 grid with generous equal spacing, 2px rounded stroke, bone #F0E9DA strokes with one small saffron #E3A63A detail each, flat on solid pure black background: 1 rising sun over a horizon line, 2 woven market basket, 3 closed cardboard box, 4 speech bubble with a small coin inside, 5 cloud crossed by a diagonal line, 6 three stacked coins. Same visual weight, same corner language, no text, no letters, no watermark"
+    },
+    {
+      "name": "constat",
+      "aspect_ratio": "4:5",
+      "prompt": "photograph, a West African shopkeeper in his forties wearing a patterned shirt, counting coins in his palm at the wooden counter of his small shop at dusk, an oil lantern glowing beside him, shelves of tins behind, sunset through the doorway, saffron #E3A63A lantern light from the right, deep bottle-green #0F231D shadows, shallow depth of field, editorial commercial grade, natural skin, no readable labels, no signs, no text, no logos, no watermark"
+    },
+    {
+      "name": "metier-vendeuse",
+      "aspect_ratio": "4:5",
+      "prompt": "photograph, a young Ivorian woman in a wax-print dress typing an order on her phone in front of a rail of colorful clothes in her small shop in Abidjan, warm saffron #E3A63A light from the right, deep bottle-green #0F231D shadows, shallow depth of field, editorial commercial grade, natural skin, no readable screen, no chat bubbles, no text, no logos, no watermark"
+    },
+    {
+      "name": "metier-boutiquier",
+      "aspect_ratio": "4:5",
+      "prompt": "photograph, a smiling Ivorian shopkeeper in his forties with folded arms behind the counter of a small grocery in Abidjan, shelves of tins and oil bottles, a small scale on the counter, warm saffron #E3A63A light from the right, deep bottle-green #0F231D shadows, shallow depth of field, editorial commercial grade, natural skin, no signs, no chalkboard, no readable labels, no text, no logos, no watermark"
+    },
+    {
+      "name": "metier-couturiere",
+      "aspect_ratio": "4:5",
+      "prompt": "photograph, an Ivorian seamstress in her forties wearing a yellow head wrap, guiding wax-print fabric through her sewing machine in a small workshop in Abidjan, a dress form softly blurred behind, warm saffron #E3A63A window light from the right, deep bottle-green #0F231D shadows, shallow depth of field, editorial commercial grade, natural skin, no brand name on the machine, no text, no logos, no watermark"
+    },
+    {
+      "name": "portrait-pret-a-porter",
+      "aspect_ratio": "1:1",
+      "prompt": "portrait photograph, a stylish Ivorian man in his early thirties who runs a ready-to-wear clothing shop in Cocody, Abidjan, warm smile, clothing rack softly blurred behind, saffron #E3A63A light from the right, deep bottle-green #0F231D background, head and shoulders, editorial commercial grade, natural skin, no text, no logos, no watermark"
+    },
+    {
+      "name": "og-scene",
+      "aspect_ratio": "16:9",
+      "prompt": "wide social card scene, neat stacks of coins of increasing height on a worn dark wooden market stall forming a rising bar chart right of center, a dark smartphone lying beside them with a softly glowing saffron screen, an oil lantern at the right edge, saffron #E3A63A light, deep bottle-green #0F231D shadows, open negative space on the left for a title, bold commercial grade, no text, no letters, no logos, no watermark"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+OK v2\refs\board-07-final.png (58s | coût 0.130045 $)
+OK v2\refs\board-05-temoignages.png (60s | coût 0.130135 $)
+OK v2\refs\board-02-chiffres-comparatif.png (64s | coût 0.130465 $)
+OK v2\refs\storyboard.png (68s | coût 0.13062 $)
+OK v2\refs\board-06-tarifs.png (67s | coût 0.13031 $)
+OK v2\refs\board-04-metiers.png (77s | coût 0.13029 $)
+Terminé : 6/6 réussies.

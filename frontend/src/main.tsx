@@ -41,6 +41,15 @@ const PontLoginPage = lazy(() =>
   import('./components/printing/PontLoginPage').then((m) => ({default: m.PontLoginPage})),
 );
 
+// Nouvelles landings à valider, à part de l'app : /v2 (marque actuelle),
+// /v3 (identité neuve). La landing en place reste sur « / ».
+const LandingV2 = lazy(() => import('./components/landing-v2/LandingV2').then((m) => ({default: m.LandingV2})));
+const LandingV3 = lazy(() => import('./components/landing-v3/LandingV3').then((m) => ({default: m.LandingV3})));
+// /v4 : la landing v2 avec l'offre irrésistible (garantie, bonus, calcul, prix fondateur), à valider.
+const LandingV4 = lazy(() =>
+  import('./components/landing-v2/LandingV2').then((m) => ({default: () => <m.LandingV2 offre />})),
+);
+
 // App boutique chargée à part : les pages ci-dessous (dont /affiliation, publique)
 // ne téléchargent pas son code.
 const App = lazy(() => import('./App.tsx'));
@@ -52,6 +61,9 @@ const STANDALONE_PAGES: [RegExp, ComponentType][] = [
   [/^\/confidentialite\/?$/i, PrivacyPolicy],
   [/^\/pont\/?$/i, PontPage],
   [/^\/pont\/connexion\/?$/i, PontLoginPage],
+  [/^\/v2\/?$/i, LandingV2],
+  [/^\/v3\/?$/i, LandingV3],
+  [/^\/v4\/?$/i, LandingV4],
 ];
 const StandalonePage = STANDALONE_PAGES.find(([pattern]) => pattern.test(window.location.pathname))?.[1];
 

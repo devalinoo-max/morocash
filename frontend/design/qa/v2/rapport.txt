@@ -1,0 +1,22 @@
+== desktop (1440x900) ==
+À VÉRIFIER sort de l'écran : span.pointer-events-none.select-none
+ROUGE contraste faible : contraste 4.2:1, 12px « COMPARATIF HONNÊTE »
+ROUGE contraste faible : contraste 4.2:1, 12px « TARIFS »
+ROUGE contraste faible : contraste 4.5:1, 22px « Essai »
+ROUGE contraste faible : contraste 4.5:1, 22px « Solo »
+OK film : temps vidéo par chapitre = [0.02, 2.48, 4.94, 7.4]
+== mobile (390x844) ==
+À VÉRIFIER sort de l'écran : div.min-w-[680px].grid
+À VÉRIFIER sort de l'écran : div.self-end.pb-6
+À VÉRIFIER sort de l'écran : div.bg-[var(--violet)].rounded-t-[var(--radius)]
+À VÉRIFIER sort de l'écran : div.border-t.border-[var(--line)]
+À VÉRIFIER sort de l'écran : svg
+À VÉRIFIER sort de l'écran : path
+À VÉRIFIER sort de l'écran : div.bg-[var(--violet)].border-t
+À VÉRIFIER sort de l'écran : span.mono.text-[13px]
+À VÉRIFIER sort de l'écran : span.pointer-events-none.select-none
+ROUGE contraste faible : contraste 4.2:1, 12px « COMPARATIF HONNÊTE »
+ROUGE contraste faible : contraste 4.2:1, 12px « TARIFS »
+ROUGE contraste faible : contraste 4.5:1, 22px « Essai »
+ROUGE contraste faible : contraste 4.5:1, 22px « Solo »
+OK film : temps vidéo par chapitre = [0.02, 2.48, 4.94, 7.4]

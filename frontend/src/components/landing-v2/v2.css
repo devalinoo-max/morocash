@@ -1,0 +1,506 @@
+/* Landing /v2, version 2 : deux thèmes (sombre / clair) sur le même design
+   system. Palette et typo verrouillées dans frontend/design/v2/design-brief.md.
+   Tout est préfixé .lv2 ; le thème est porté par l'attribut data-theme. */
+
+.lv2 {
+  --bg: #0b0b12;
+  --bg-alt: #101020;
+  --surface: #15152a;
+  --line: #24243a;
+  --ink: #f4f3fa;
+  --muted: #a3a1b8;
+  --violet: #6b5cf6;
+  --violet-hover: #5a4ae8;
+  /* violet lisible en petit texte sur le fond (contraste ≥ 4.5:1) */
+  --violet-text: #a197ff;
+  --green: #2bd47d;
+  --green-text: #2bd47d;
+  --disc: #1b1a33;
+  --nav-bg: rgba(11, 11, 18, 0.78);
+  --card-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+  --radius: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  user-select: text;
+  overflow-x: clip;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.lv2[data-theme='light'] {
+  --bg: #ffffff;
+  --bg-alt: #f6f5ff;
+  --surface: #ffffff;
+  --line: #e7e5f5;
+  --ink: #0f1226;
+  --muted: #5b6080;
+  --violet-text: #5443e6;
+  --green-text: #0c8a4f;
+  --disc: #efedff;
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --card-shadow: 0 24px 48px -28px rgba(49, 38, 140, 0.35);
+}
+
+.lv2 .mono {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-weight: 700;
+}
+
+.lv2 .display {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+/* Mot d'accent : italique serif violet (héritage de l'ancienne landing) */
+.lv2 .accent {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--violet-text);
+}
+
+.lv2 .kicker {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--violet-text);
+}
+
+.lv2 :focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.lv2 .panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* ── Héros : soulignement dessiné à la main sous « gagnes » ───────────── */
+
+.lv2-souligne {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.lv2-souligne svg {
+  position: absolute;
+  left: -2%;
+  bottom: -0.18em;
+  width: 104%;
+  height: 0.32em;
+  overflow: visible;
+}
+.lv2-souligne path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: lv2-trait 0.9s 0.55s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes lv2-trait {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Cartes flottantes du héros : léger balancement */
+.lv2-flotte {
+  animation: lv2-flotte 6s ease-in-out infinite;
+}
+.lv2-flotte[data-delai='1'] {
+  animation-delay: -3s;
+}
+@keyframes lv2-flotte {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ── Bandeau pays / paiements ─────────────────────────────────────────── */
+
+.lv2-defile {
+  display: flex;
+  width: max-content;
+  gap: 0.75rem;
+  animation: lv2-defile 38s linear infinite;
+}
+.lv2-defile[data-sens='droite'] {
+  animation-direction: reverse;
+}
+.lv2-defile-zone:hover .lv2-defile {
+  animation-play-state: paused;
+}
+.lv2-defile-zone {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+@keyframes lv2-defile {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Film rond ────────────────────────────────────────────────────────── */
+
+.lv2-film {
+  position: relative;
+}
+.lv2-film__scene {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+}
+.lv2-film__rond {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #0b0b12;
+  isolation: isolate;
+}
+.lv2-film__rond video,
+.lv2-film__rond img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+.lv2-film__rond img {
+  transition: opacity 0.4s ease;
+}
+.lv2-film[data-painted='true'] .lv2-film__rond img {
+  opacity: 0;
+}
+.lv2-film__anneau circle[data-role='piste'] {
+  stroke: var(--line);
+}
+.lv2-film__anneau circle[data-role='avance'] {
+  stroke: var(--violet);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--p, 0));
+}
+.lv2-film__taille {
+  width: min(74vw, 40dvh);
+}
+@media (min-width: 1024px) {
+  .lv2-film__taille {
+    width: min(520px, 64dvh);
+  }
+}
+/* Mouvement réduit : pas de vidéo, pas de scène collée, toutes les étapes lisibles */
+.lv2-film[data-reduced='true'] {
+  height: auto !important;
+}
+.lv2-film[data-reduced='true'] .lv2-film__scene {
+  position: relative;
+  height: auto;
+  padding-top: 4rem;
+  padding-bottom: 6rem;
+}
+.lv2-etape {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  opacity: 0.45;
+}
+.lv2-etape[data-active='true'] {
+  opacity: 1;
+}
+.lv2-etape__num {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+.lv2-etape[data-active='true'] .lv2-etape__num {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #fff;
+}
+.lv2-etape[data-active='true'] .lv2-etape__carte {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--card-shadow);
+}
+
+/* ── Boutons : un style par composant (voir buttons.tsx) ───────────────── */
+
+.lv2-navlink {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+  opacity: 0.82;
+  transition: opacity 0.2s, color 0.2s;
+}
+.lv2-navlink:hover {
+  opacity: 1;
+  color: var(--violet-text);
+}
+
+.lv2-navstart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 12px;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transition: background-color 0.2s, transform 0.15s;
+}
+.lv2-navstart:hover {
+  background: var(--violet-hover);
+}
+.lv2-navstart:active {
+  transform: scale(0.97);
+}
+
+.lv2-navlogin {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.lv2-navlogin:hover {
+  color: var(--violet-text);
+}
+
+.lv2-bascule {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+}
+.lv2-bascule span {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 26px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: color 0.25s;
+}
+.lv2-bascule span[data-on='true'] {
+  color: #fff;
+}
+.lv2-bascule::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 30px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--violet);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lv2-bascule[data-theme='dark']::before {
+  transform: translateX(calc(30px + 0.35rem));
+}
+
+.lv2-herocta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.05rem 1.7rem;
+  border-radius: 14px;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  box-shadow: 0 18px 36px -16px rgba(107, 92, 246, 0.75);
+  transition: background-color 0.2s, transform 0.15s;
+}
+.lv2-herocta:hover {
+  background: var(--violet-hover);
+}
+.lv2-herocta:active {
+  transform: scale(0.98);
+}
+.lv2-herocta svg {
+  transition: transform 0.25s;
+}
+.lv2-herocta:hover svg {
+  transform: translateX(4px);
+}
+
+.lv2-howlink {
+  font-weight: 700;
+  color: var(--ink);
+  background-image: linear-gradient(var(--violet), var(--violet)), linear-gradient(var(--ink), var(--ink));
+  background-size: 0% 2px, 100% 1.5px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 3px;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lv2-howlink:hover {
+  background-size: 100% 2px, 100% 1.5px;
+}
+
+.lv2-periode {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.lv2-periode button {
+  position: relative;
+  z-index: 1;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: color 0.25s;
+  white-space: nowrap;
+}
+.lv2-periode button[aria-pressed='true'] {
+  color: #fff;
+}
+.lv2-periode::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: var(--violet);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lv2-periode[data-annuel='true']::before {
+  transform: translateX(100%);
+}
+
+.lv2-planbtn {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--violet);
+  color: var(--ink);
+  font-weight: 800;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.25s, transform 0.15s;
+}
+.lv2-planbtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--violet);
+  transform: translateY(101%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lv2-planbtn:hover {
+  color: #fff;
+}
+.lv2-planbtn:hover::before {
+  transform: translateY(0);
+}
+.lv2-planbtn[data-tone='plein'] {
+  color: #fff;
+}
+.lv2-planbtn[data-tone='plein']::before {
+  transform: translateY(0);
+}
+.lv2-planbtn[data-tone='plein']:hover::before {
+  background: var(--violet-hover);
+}
+.lv2-planbtn:active {
+  transform: translateY(1px);
+}
+
+.lv2-faqbtn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  color: var(--violet-text);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.2s;
+}
+details[open] .lv2-faqbtn {
+  transform: rotate(180deg);
+  background: var(--bg-alt);
+}
+.lv2 summary {
+  list-style: none;
+  cursor: pointer;
+}
+.lv2 summary::-webkit-details-marker {
+  display: none;
+}
+
+.lv2-finalcta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.1rem 1.8rem;
+  border-radius: 14px;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  box-shadow: 0 18px 36px -16px rgba(107, 92, 246, 0.75);
+}
+.lv2-finalcta:active {
+  transform: scale(0.98);
+}
+
+.lv2-walink {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 0.875rem;
+  color: #f4f3fa;
+  transition: color 0.2s;
+}
+.lv2-walink:hover {
+  color: var(--green);
+}
+
+.lv2-burger {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv2 *,
+  .lv2 *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+  .lv2-souligne path {
+    stroke-dashoffset: 0;
+  }
+}

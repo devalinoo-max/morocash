@@ -27,8 +27,10 @@ const MovementsTab = lazy(() =>
   import('./components/movements/MovementsTab').then((m) => ({ default: m.MovementsTab }))
 );
 const MoreTab = lazy(() => import('./components/more/MoreTab').then((m) => ({ default: m.MoreTab })));
+// Page d'accueil publique : la landing v2 (deux thèmes, film rond). L'ancienne
+// (components/landing/LandingPage) n'est plus affichée.
 const LandingPage = lazy(() =>
-  import('./components/landing/LandingPage').then((m) => ({ default: m.LandingPage }))
+  import('./components/landing-v2/LandingV2').then((m) => ({ default: m.LandingV2 }))
 );
 import { ProductsTab } from './components/products/ProductsTab';
 import { CustomersTab } from './components/customers/CustomersTab';
@@ -275,6 +277,8 @@ const MainLayout: React.FC = () => {
       <div className="relative">
         <Suspense fallback={<AppSplash />}>
           <LandingPage
+            offre
+            isAuthenticated={authStatus === 'authenticated'}
             onOpenApp={(mode) => {
               setAuthInitialMode(mode ?? 'register');
               setViewMode('app');
